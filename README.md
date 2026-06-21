@@ -148,7 +148,7 @@ npm run build
 
 感谢以下协作者共同参与项目设计、开发、测试与交付：
 
-[@arcanevon](https://github.com/arcanevon) · [@xiaoya66](https://github.com/xiaoya66) · [@LUMiNA-SKY](https://github.com/LUMiNA-SKY) · [@Xi-Yu-2006](https://github.com/Xi-Yu-2006) · [@Qiuyi-Wen](https://github.com/Qiuyi-Wen) · [@NYFSYNXI](https://github.com/NYFSYNXI)
+[@xiaoya66](https://github.com/xiaoya66) · [@LUMiNA-SKY](https://github.com/LUMiNA-SKY) · [@Xi-Yu-2006](https://github.com/Xi-Yu-2006) · [@Qiuyi-Wen](https://github.com/Qiuyi-Wen) · [@NYFSYNXI](https://github.com/NYFSYNXI)
 
 ## 开源许可
 
