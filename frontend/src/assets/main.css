@@ -1,0 +1,165 @@
+@import './base.css';
+
+/* ============================================================
+   IntelliHealth 全局覆盖样式
+   ============================================================
+   本项目采用全屏暗色布局（登录页 / 主界面均为 100vw × 100vh），
+   因此不限制 #app 的宽度或居中，也不使用 grid 双栏布局。
+   页面内部各组件自行管理其响应式行为。
+   ============================================================ */
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+/* ============================================================
+   老年友好字体切换 — 大字体模式
+   通过 <html data-font-size="large"> 激活。
+   大字档需要有明确的视觉差异，因此正文以 19px 为基线，
+   同时提高控件高度与行距，避免固定 px 样式抵消全局缩放。
+   ============================================================ */
+[data-font-size='large'] {
+  font-size: 19px;
+  --ih-large-body: 19px;
+  --ih-large-secondary: 17px;
+  --ih-large-caption: 15px;
+  --el-font-size-base: 18px;
+  --el-font-size-small: 16px;
+}
+
+[data-font-size='large'] body {
+  font-size: var(--ih-large-body);
+  line-height: 1.85;
+}
+
+/* 标题层级放大仅作用于登录后的应用内容，避免缩小登录页品牌海报。 */
+[data-font-size='large'] .app-layout h1 { font-size: 2.15rem !important; }
+[data-font-size='large'] .app-layout h2 { font-size: 1.65rem !important; }
+[data-font-size='large'] .app-layout h3 { font-size: 1.3rem !important; }
+[data-font-size='large'] .welcome-title { font-size: 34px !important; }
+[data-font-size='large'] .hero-title { font-size: 34px !important; }
+[data-font-size='large'] .header-title,
+[data-font-size='large'] .brand-name { font-size: 22px !important; }
+[data-font-size='large'] .card-title,
+[data-font-size='large'] .sub-name,
+[data-font-size='large'] .assistant-name { font-size: 19px !important; }
+
+/* 核心阅读内容 */
+[data-font-size='large'] .plan-paragraph,
+[data-font-size='large'] .bubble,
+[data-font-size='large'] .d-bubble,
+[data-font-size='large'] .disclaimer-text,
+[data-font-size='large'] .empty-desc,
+[data-font-size='large'] .hero-summary,
+[data-font-size='large'] .insight-summary,
+[data-font-size='large'] .sub-list li,
+[data-font-size='large'] .task-name,
+[data-font-size='large'] .session-preview,
+[data-font-size='large'] .plain-message,
+[data-font-size='large'] .markdown-body {
+  font-size: var(--ih-large-body) !important;
+  line-height: 1.9 !important;
+}
+
+/* 次要信息仍保持可读，不再落回 10–12px */
+[data-font-size='large'] .subtitle,
+[data-font-size='large'] .meta-label,
+[data-font-size='large'] .meta-value,
+[data-font-size='large'] .task-time,
+[data-font-size='large'] .task-progress,
+[data-font-size='large'] .session-date,
+[data-font-size='large'] .session-count,
+[data-font-size='large'] .detail-sub,
+[data-font-size='large'] .bubble-time,
+[data-font-size='large'] .d-time,
+[data-font-size='large'] .source-badge,
+[data-font-size='large'] .today,
+[data-font-size='large'] .assistant-status,
+[data-font-size='large'] .quick-chip,
+[data-font-size='large'] .thinking-text,
+[data-font-size='large'] .metric-insight p,
+[data-font-size='large'] .insight-note,
+[data-font-size='large'] .bp-tag {
+  font-size: var(--ih-large-caption) !important;
+  line-height: 1.6 !important;
+}
+
+/* Element Plus 控件 */
+[data-font-size='large'] .el-form-item__label,
+[data-font-size='large'] .el-input__inner,
+[data-font-size='large'] .el-textarea__inner,
+[data-font-size='large'] .el-button,
+[data-font-size='large'] .el-tag,
+[data-font-size='large'] .el-alert__title,
+[data-font-size='large'] .el-alert__description,
+[data-font-size='large'] .el-date-editor,
+[data-font-size='large'] .el-input-number {
+  font-size: var(--ih-large-secondary) !important;
+}
+
+[data-font-size='large'] .el-input__wrapper,
+[data-font-size='large'] .el-textarea__inner {
+  min-height: 46px;
+}
+
+[data-font-size='large'] .el-button:not(.is-circle) {
+  min-height: 42px;
+  padding-inline: 18px;
+}
+
+[data-font-size='large'] .el-table {
+  font-size: var(--ih-large-secondary) !important;
+}
+
+[data-font-size='large'] .el-table .cell {
+  line-height: 1.65;
+}
+
+[data-font-size='large'] .el-menu-item {
+  min-height: 54px;
+  height: auto !important;
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+}
+
+[data-font-size='large'] .font-toggle {
+  min-width: 96px;
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  color: #7ed884 !important;
+  background: rgba(76, 175, 80, 0.12);
+  font-size: 16px !important;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  [data-font-size='large'] {
+    --ih-large-body: 18px;
+    --ih-large-secondary: 16px;
+    --ih-large-caption: 14px;
+  }
+
+  [data-font-size='large'] .header-title {
+    font-size: 19px !important;
+  }
+
+  [data-font-size='large'] .font-toggle {
+    min-width: 82px;
+    font-size: 14px !important;
+  }
+}

@@ -1,0 +1,11 @@
+data_type,value,unit,record_time,note
+weight,60.0,kg,2026-05-20T08:00:00,120斤约60kg
+blood_pressure_systolic,120,mmHg,2026-05-20T08:05:00,
+blood_pressure_diastolic,80,mmHg,2026-05-20T08:05:00,
+heart_rate,72,bpm,2026-05-20T08:10:00,
+sleep_hours,7.0,h,2026-05-20T07:30:00,
+steps,6500,步,2026-05-20T22:00:00,
+weight,60.2,kg,2026-05-21T08:00:00,
+blood_pressure_systolic,118,mmHg,2026-05-21T08:05:00,
+blood_pressure_diastolic,78,mmHg,2026-05-21T08:05:00,
+heart_rate,70,bpm,2026-05-21T08:10:00,

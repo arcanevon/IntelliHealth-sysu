@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-06-11T00:00:00.000Z" agent="IntelliHealth" version="22.1.0">
+  <diagram id="er-diagram" name="ER Diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- users -->
+        <mxCell id="users" value="users&#xa;─────────────&#xa;PK id&#xa;UQ email&#xa;UQ username&#xa;hashed_password&#xa;full_name, gender&#xa;age, height_cm&#xa;medical_notes&#xa;created_at, updated_at" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="200" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- health_data -->
+        <mxCell id="health_data" value="health_data&#xa;─────────────&#xa;PK id&#xa;FK user_id&#xa;data_type, value&#xa;unit, record_time&#xa;source, note&#xa;created_at" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- health_plans -->
+        <mxCell id="health_plans" value="health_plans&#xa;─────────────&#xa;PK id&#xa;FK user_id&#xa;title, summary&#xa;plan_content&#xa;diet_advice&#xa;exercise_plan&#xa;sleep_plan&#xa;created_at" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="320" y="260" width="200" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- health_tasks -->
+        <mxCell id="health_tasks" value="health_tasks&#xa;─────────────&#xa;PK id&#xa;FK plan_id&#xa;task_name, task_type&#xa;description, status&#xa;due_date&#xa;completed_at" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="600" y="280" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- chat_sessions -->
+        <mxCell id="chat_sessions" value="chat_sessions&#xa;─────────────&#xa;PK id&#xa;FK user_id&#xa;title, status&#xa;start_time&#xa;updated_at" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="320" y="520" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- chat_messages -->
+        <mxCell id="chat_messages" value="chat_messages&#xa;─────────────&#xa;PK id&#xa;FK session_id&#xa;role, content&#xa;timestamp" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="600" y="520" width="200" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- alert_records -->
+        <mxCell id="alert_records" value="alert_records&#xa;─────────────&#xa;PK id&#xa;FK user_id&#xa;alert_type, alert_level&#xa;message&#xa;data_type, data_value&#xa;is_read, created_at" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="320" y="720" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="r1" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;" edge="1" parent="1" source="users" target="health_data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;" edge="1" parent="1" source="users" target="health_plans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;" edge="1" parent="1" source="health_plans" target="health_tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;" edge="1" parent="1" source="users" target="chat_sessions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;" edge="1" parent="1" source="chat_sessions" target="chat_messages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;" edge="1" parent="1" source="users" target="alert_records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Title -->
+        <mxCell id="title" value="IntelliHealth 数据库 ER 关系图（7 张表）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
